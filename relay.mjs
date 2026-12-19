@@ -2,7 +2,8 @@
 // WebSocket listeners. All state changes here are synchronous.
 const LAST_GUEST = 11
 const MAX_FRAME = 60_000
-const MAX_DATAGRAM = 1_500
+// Allow 1500-byte ENet datagrams plus 26-byte end-to-end AES-256-GCM envelope.
+const MAX_DATAGRAM = 1_536
 const MAX_QUEUE = 4 * 1024 * 1024
 const MESSAGES_PER_SECOND = 160
 const now = () => globalThis.performance?.now?.() ?? Date.now()
